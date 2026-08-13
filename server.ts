@@ -1041,7 +1041,7 @@ let hasVerifiedCerebrasModel = false;
 async function getCerebrasModel(): Promise<string> {
   if (hasVerifiedCerebrasModel) return cachedCerebrasModel;
   try {
-    const res = await fetch("https://api.cerebras.ai/public/v1/models");
+    const res = await fetch("https://api.cerebras.ai/public/v1/models", { headers: getSpoofedHeaders() });
     if (res.ok) {
       const data = await res.json();
       const availableModels = data.data.map((m: any) => m.id);
@@ -1105,7 +1105,7 @@ async function executeGenerateContentRoundRobin(contents: any, config: any = {})
         method: "POST",
         headers: { 
           "Content-Type": "application/json", 
-          "Authorization": `Bearer ${key}` 
+          "Authorization": `Bearer ${key}`, ...getSpoofedHeaders()
         },
         body: JSON.stringify({
           model: modelName,
